@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Quieres ser mi San Valentín? ❤️</title>
+    <style>
+        body {
+            background-color: #ffe6f2; /* Fondo rosa pastel */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh; /* Usar min-height para mejor compatibilidad */
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 5px solid #ffb3d9; /* Borde rosa más oscuro */
+            max-width: 90%;
+            transition: opacity 0.5s ease-out; /* Transición para ocultar el contenedor principal */
+        }
+
+        h1 {
+            color: #ff4d94; /* Título rosa fuerte */
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 180px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s; /* Transición para el botón SÍ */
+            font-weight: bold;
+        }
+
+        #siBtn {
+            background-color: #ff4d94; /* Color del botón SÍ */
+            color: white;
+            z-index: 100; /* Asegura que el botón SÍ esté siempre visible */
+        }
+
+        #noBtn {
+            background-color: #cccccc; /* Color del botón NO */
+            color: white;
+            position: relative; /* Necesario para el movimiento absoluto */
+        }
+
+        /* Estilo para el mensaje final después de aceptar */
+        #mensajeFinal {
+            display: none;
+            color: #ff1a75;
+        }
+
+        .img-final {
+            width: 250px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        /* --- Estilos para la carta que se abre --- */
+        #cardContainer {
+            display: none;
+            position: relative;
+            width: 300px;
+            height: 200px;
+            perspective: 1000px; /* Para la animación 3D */
+            margin-top: 30px;
+        }
+
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(0deg); /* Estado inicial: cerrada */
+            transition: transform 1s ease-in-out;
+        }
+
+        .card.open {
+            transform: rotateY(-180deg); /* Estado final: abierta */
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden; /* Oculta la cara trasera */
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #333;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card-front {
+            background-color: #ffedf2; /* Color de la parte frontal de la carta */
+            border: 2px solid #ffb3d9;
+            z-index: 2;
+            flex-direction: column;
+        }
+
+        .card-back {
+            background-color: #fff0f5; /* Color del interior de la carta */
+            border: 2px solid #ffb3d9;
+            transform: rotateY(-180deg); /* Gira la parte trasera */
+            text-align: left;
+            padding: 30px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .heart-icon {
+            color: #ff4d94;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card-message {
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* Fuente manuscrita para el mensaje */
+            color: #ff1a75;
+            font-size: 1.2em;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainContainer">
+        <div class="gif-container">
+            <img src="https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW9oZ3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Gatito lindo">
+        </div>
+        <h1>¿Quieres ser mi San Valentín? ✨💖</h1>
+        
+        <div class="buttons">
+            <button id="siBtn" onclick="aceptar()">¡SÍ!</button>
+            <button id="noBtn" onmouseover="moverBoton(this)" onclick="moverBoton(this)">No</button>
+        </div>
+    </div>
+
+    <div id="mensajeFinal">
+        <h1>¡SABÍA QUE DIRÍAS QUE SÍ! 😍🌹</h1>
+        <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueW9oZ3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0Z3M0bmh0ZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/KztT2c4u8mYYUiMKdJ/giphy.gif" class="img-final">
+        <p style="font-size: 1.5rem; font-weight: bold;">Te quiero mucho Katy ❤️</p>
+    </div>
+
+    <div id="cardContainer">
+        <div class="card" id="myCard">
+            <div class="card-face card-front">
+                <span class="heart-icon">❤️</span>
+                <p>¡Para ti, mi amor!</p>
+            </div>
+            <div class="card-face card-back">
+                <p class="card-message">
+                    Te hice esta página casi toda la tarde jsjs,<br>
+                    te quiero mucho mi bb,<br>
+                    te prometo que el siguiente 14 de febrero estaremos juntos.
+                    <br><br>
+                    Con todo mi amor,
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let escalaSi = 1; // Controla el tamaño del botón SÍ
+        const siBtn = document.getElementById('siBtn');
+        const noBtn = document.getElementById('noBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const mensajeFinal = document.getElementById('mensajeFinal');
+        const cardContainer = document.getElementById('cardContainer');
+        const myCard = document.getElementById('myCard');
+
+        function moverBoton(boton) {
+            // Calcula nuevas posiciones para el botón NO
+            const viewportWidth = window.innerWidth - boton.offsetWidth;
+            const viewportHeight = window.innerHeight - boton.offsetHeight;
+            const x = Math.random() * viewportWidth;
+            const y = Math.random() * viewportHeight;
+            
+            // Aplica la posición al botón NO
+            boton.style.position = "absolute";
+            boton.style.left = x + "px";
+            boton.style.top = y + "px";
+
+            // Hace crecer el botón SÍ
+            escalaSi += 0.5; // Incrementa el tamaño del botón SÍ más rápido
+            siBtn.style.transform = `scale(${escalaSi})`;
+        }
+
+        function aceptar() {
+            // Oculta el contenedor principal y muestra el mensaje final
+            mainContainer.style.opacity = '0'; // Hace que se desvanezca
+            setTimeout(() => {
+                mainContainer.style.display = 'none';
+                mensajeFinal.style.display = 'block';
+                
+                // Después de 3 segundos, muestra y abre la carta
+                setTimeout(() => {
+                    cardContainer.style.display = 'block';
+                    setTimeout(() => {
+                        myCard.classList.add('open'); // Agrega la clase para la animación de apertura
+                    }, 50); // Pequeño retraso para asegurar que display:block se aplique
+                }, 3000); // 3 segundos antes de que aparezca la carta
+            }, 500); // Tiempo para que se desvanezca el contenedor principal
+        }
+    </script>
+</body>
+</html>
